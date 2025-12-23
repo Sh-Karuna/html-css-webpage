@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            background-color: bisque;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            z-index: 1000;
+
+        }
+
+        nav {
+            padding: 15px;
+            text-align: right;
+        }
+
+        h2 {
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            margin: 0;
+            font-size: 24px;
+            color: rgb(60, 60, 104);
+        }
+
+        a {
+            color: darkblue;
+            text-decoration: none;
+            padding: 10px;
+        }
+
+        .hero {
+            height: 100vh;
+            background: url("https://www.spectrumhealth.ie/wp-content/uploads/2017/11/steamingcupofcoffeewithspiltcoffeebeans-2048x1365.jpg.webp") center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            padding: 5%;
+            background-attachment: fixed;
+        }
+
+        .hero-text {
+            max-width: 500px;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 10px;
+            color: rgb(165, 150, 150);
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: rgb(120, 115, 115);
+        }
+
+       
+
+        #about {
+            background-image: url(https://images.immediate.co.uk/production/volatile/sites/30/2017/07/GettyImages-1204189958-fb4b98b.jpg?quality=90&webp=true&resize=700,636);
+            height: 100vh;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+
+
+
+        }
+
+        .box {
+
+            width: 100%;
+            min-height: 100vh;
+            background-color: #ffffff26;
+
+            display: flex;
+            justify-content: flex-start;
+            align-items: flex-start;
+            padding-top: 120px;
+            padding-left: 5%;
+            gap: 20px;
+        }
+
+        .box1 {
+            width: 60%;
+            background-color: #ffffff60;
+            height: 75vh;
+            border-radius: 5vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .box-content h1 {
+            font-size: 1.7rem;
+            color: #4a3f3f;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .box-content h2 {
+            color: #392d29c1;
+            margin: auto;
+            padding: 10px;
+        }
+
+        .box-content p {
+            font-size: 1.3rem;
+            color: #4a3f3f;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .floating-images {
+            width: 45%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .floating-images img {
+            width: 75%;
+            height: 75%;
+
+            object-fit: contain;
+            border-radius: 5vh;
+        }
+
+        #menu {
+            width: 100%;
+            padding: 60px 5%;
+            background: url(https://cdn.shopify.com/s/files/1/0085/9802/8368/t/5/assets/pexels-viktoria-alipatova-2074130-1694407418571_800x.jpg?v=1694407419);
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+
+        }
+
+        .menu-section h1 {
+            text-align: center;
+            font-size: 3rem;
+            color: #fff;
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-item {
+            position: relative;
+            height: 250px;
+            border-radius: 2rem;
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: scale(1.05);
+        }
+
+        .menu-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.35);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 2rem;
+        }
+
+        .menu-overlay h2 {
+            color: #fff;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+
+        #services {
+            width: 100%;
+            padding: 60px 5%;
+            background-color: #4d2f2f;
+        }
+
+        #services h1 {
+            text-align: center;
+            font-size: 3rem;
+            color: #736565;
+            margin-bottom: 50px;
+        }
+
+        .services-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .service-box {
+            position: relative;
+            width: 48%;
+            height: 250px;
+            border-radius: 2rem;
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .service-content {
+            background-color: rgba(255, 255, 255, 0.6);
+            padding: 20px;
+            border-radius: 1rem;
+        }
+
+        .service-content h2 {
+            color: brown;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .service-content p {
+            color: brown;
+            font-size: 1rem;
+        }
+
+        .service-box:nth-child(3) {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .service-box {
+                width: 100%;
+            }
+        }
+
+        footer {
+
+            padding: 25px 5%;
+            text-align: center;
+            font-family: 'Trebuchet MS', sans-serif;
+            position: relative;
+            overflow: hidden;
+            background-image: url(https://www.shutterstock.com/image-photo/london-uk-01082024-people-sitting-600nw-2556462733.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .footer-container {
+            background-color: rgba(219, 208, 191, 0.448);
+            padding: 10px;
+            border-radius: 2rem;
+            display: inline-block;
+
+            width: 75%;
+        }
+
+        footer h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: rgb(129, 102, 70);
+            letter-spacing: 1px;
+        }
+
+        .contact-info p {
+            font-size: 1rem;
+            margin: 5px 0;
+            transition: transform 0.3s;
+        }
+
+        .contact-info a {
+            color: #4f472b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+            color: #ffe0b3;
+            transform: scale(1.05);
+        }
+
+        .thank-you {
+            margin-top: 15px;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: #ffd9a6;
+            animation: fadeIn 2s ease-in-out 1;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .footer-container {
+                width: 100%;
+                border-radius: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h2>Velvet Beans</h2>
+        <nav>
+            <a href="#home">HOME</a>
+            <a href="#about">ABOUT</a>
+            <a href="#menu">MENU</a>
+            <a href="#services">SERVICES</a>
+            <a href="#contact">CONTACT</a>
+        </nav>
+    </header>
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <h1>Where Coffee Meets
+                <br>
+                Curiosity
+            </h1>
+            <p>Freshly brewed coffee, cozy vibes,
+                <br>and unforgettable moments.
+            </p>
+
+        </div>
+    </section>
+    <section id="about">
+        <div class="box">
+            <div class="box1">
+                <div class="box-content">
+                    <h1>ABOUT US</h1>
+                    <h2>At Wonder Cafe, coffee is more than a drink
+                        <br>— it’s a moment.
+                    </h2>
+                    <p>At Wonder Cafe, warmth lingers in the air like the scent of freshly brewed coffee.
+                        Each cup is poured with care, inviting you to slow down and breathe a little deeper.
+                        Soft lights glow, conversations whisper, and time moves gently within these walls.
+                        It’s a place where quiet moments feel meaningful and every visit feels familiar.
+                        Come in from the rush of the world and find comfort in simple joys.
+                        Here, every sip feels like coming home.</p>
+                </div>
+            </div>
+            <div class="floating-images">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQw_wm65BdPrJzP7NRsxs85q7HbQYc6jb2DCA&s"
+                    alt="Cafe Image 1">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgFanmCOEvrLGeNY7WiCDNs3g5eLqT8ldQeg&s">
+            </div>
+        </div>
+    </section>
+    <section id="menu">
+        <div class="menu-section">
+            <h1>Our Menu</h1>
+            <div class="menu-grid">
+                <div class="menu-item"
+                    style="background-image: url(https://www.sharmispassions.com/wp-content/uploads/2012/07/espresso-coffee-recipe04-500x375.jpg);">
+                    <div class="menu-overlay">
+                        <h2>Espresso</h2>
+                    </div>
+                </div>
+                <div class="menu-item"
+                    style="background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT17bDQNgcXmHuAabfue83MuOMdphKH4DxpbA&s);">
+                    <div class="menu-overlay">
+                        <h2>Cappuccino</h2>
+                    </div>
+                </div>
+                <div class="menu-item"
+                    style="background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwgW1tj5A9REAeaFZBs8NVRY8UN64rlDPgdQ&s);">
+                    <div class="menu-overlay">
+                        <h2>Latte</h2>
+                    </div>
+                </div>
+                <div class="menu-item"
+                    style="background-image: url(https://images.immediate.co.uk/production/volatile/sites/2/2021/11/Mocha-1fc71f7.png?quality=90&webp=true&resize=700,636);">
+                    <div class="menu-overlay">
+                        <h2>Mocha</h2>
+                    </div>
+                </div>
+                <div class="menu-item"
+                    style="background-image: url(https://carameltintedlife.com/wp-content/uploads/2020/08/How-to-Make-Masala-Chai-1-of-1-8.jpg);">
+                    <div class="menu-overlay">
+                        <h2>Chai</h2>
+                    </div>
+                </div>
+                <div class="menu-item"
+                    style="background-image: url(https://realfood.tesco.com/media/images/Vegan-hot-chocolate-recipe-1400x919-d8405b92-a14c-4105-8fcd-ccf276086cb3-0-1400x919.jpg);">
+                    <div class="menu-overlay">
+                        <h2>Hot Chocolate</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="services">
+        <div class="services-container">
+            <h1>Our Services</h1>
+            <div class="services-grid">
+                <div class="service-box"
+                    style="background-image: url(https://www.greenfarmcoffee.shop/cdn/shop/articles/Instant_vs_Fresh_Coffee.png?v=1619446710);">
+                    <div class="service-content">
+                        <h2>Fresh Coffee</h2>
+                        <p>Experience freshly brewed coffee made from premium beans.</p>
+                    </div>
+                </div>
+
+                <div class="service-box"
+                    style="background-image: url(https://thumbs.dreamstime.com/b/warm-lighting-creating-cozy-ambiance-empty-cafe-interior-352842080.jpg);">
+                    <div class="service-content">
+                        <h2>Cozy Ambiance</h2>
+                        <p>Relax in a warm, cozy environment perfect for any mood.</p>
+                    </div>
+                </div>
+
+                <div class="service-box"
+                    style="background-image: url(https://media.istockphoto.com/id/497959594/photo/fresh-cakes.jpg?s=612x612&w=0&k=20&c=T1vp7QPbg6BY3GE-qwg-i_SqVpstyHBMIwnGakdTTek=);">
+                    <div class="service-content">
+                        <h2>Pastries & Snacks</h2>
+                        <p>Delicious pastries and snacks to pair with your favorite drinks.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer id="contact">
+
+
+        <div class="footer-container">
+            <h2>Contact Us</h2>
+            <div class="contact-info">
+                <p>Instagram: <a href="https://www.instagram.com/" target="_blank">velvetbeans_official</a></p>
+                <p>Facebook: <a href="https://www.facebook.com/" target="_blank">Velvet_Beans</a></p>
+                <p>Phone: +123 456 7890</p>
+                <p>Location: Siddhartha Marg, Sankhamul,Kathmandu</p>
+            </div>
+            <p class="thank-you">“Where every sip feels like coming home.”</p>
+        </div>
+
+    </footer>
+</body>
+
+</html>
